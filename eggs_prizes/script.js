@@ -1139,7 +1139,7 @@ function getOrderedPrizeForTurn() {
         // บรรทัด "เชิญคุณ ........" ใต้ชื่อเกม
         function drawInvite() {
             const y = 330,
-                label = "เชิญคุณ";
+                label = "";
             const queuedName = hasActivePlayer()
                 ? formatDisplayName(getCurrentPlayerName())
                 : "ลงทะเบียนก่อนเริ่มเกม";
@@ -1892,7 +1892,7 @@ function getOrderedPrizeForTurn() {
                 }
                 if (u > 0.8 && rv.specialSponsor) {
                     const sponsorName = rv.specialSponsor.sponsor_name || "";
-                    text("รางวัลพิเศษจาก แลกตาซอย", 540, 1440, 40, 700, "#fff3c4");
+                    text("รางวัลพิเศษจาก แลคตาซอย", 540, 1440, 40, 700, "#fff3c4");
                     text(
                         sponsorName,
                         540,
@@ -1980,6 +1980,7 @@ function getOrderedPrizeForTurn() {
             const k = e.code;
             if (
                 k === "Space" ||
+                k === "Enter" ||
                 k === "ArrowLeft" ||
                 k === "ArrowRight" ||
                 k === "ArrowUp" ||
@@ -1988,7 +1989,7 @@ function getOrderedPrizeForTurn() {
                 e.preventDefault();
             if (k === "ArrowLeft" || k === "KeyA") keys.left = true;
             if (k === "ArrowRight" || k === "KeyD") keys.right = true;
-            if (k === "Space" && !e.repeat) press();
+            if ((k === "Space" || k === "Enter") && !e.repeat) press();
             if (k === "KeyM" && !e.repeat) muted = !muted;
         });
         window.addEventListener("keyup", (e) => {
