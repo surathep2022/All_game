@@ -78,6 +78,7 @@ app.set('views', path.join(__dirname, 'admin'));
 app.use(express.static(path.join(__dirname, 'admin')));
 app.use('/lucky_claw', express.static(path.join(__dirname, 'lucky_claw')));
 app.use('/eggs_prizes', express.static(path.join(__dirname, 'eggs_prizes')));
+app.use('/siam_si', express.static(path.join(__dirname, 'siam_si'), { redirect: false }));
 app.use('/img_sponsors', express.static(sponsorUploadsDir));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -114,10 +115,15 @@ app.get('/lucky_claw', (req, res) => {
     res.sendFile(path.join(__dirname, 'lucky_claw', 'lucky_claw.html'));
 });
 
+// Route eggs_prizes
 app.get('/eggs_prizes', (req, res) => {
     res.sendFile(path.join(__dirname, 'eggs_prizes', 'eggs_prizes.html'));
 });
 
+// Route siam_si
+app.get('/siam_si', (req, res) => {
+    res.sendFile(path.join(__dirname, 'siam_si', 'siam_si.html'));
+});
 
 // 3. API สำหรับรับข้อมูลจากฟอร์ม Modal มาบันทึกลง MySQL
 app.post('/api/add-prize', upload.single('productImage'), (req, res) => {

@@ -296,8 +296,10 @@
 
         /* รายการคิวปัจจุบัน */
         .current-queue { margin-bottom: 30px; }
-        .queue-badge { display: inline-block; background: #fff; border: 1px solid #3498db; padding: 5px 15px; border-radius: 20px; margin: 5px; color: #2980b9; font-weight: 500; }
+        .queue-badge { position: relative; display: inline-block; background: #fff; border: 1px solid #3498db; padding: 5px 24px 5px 15px; border-radius: 20px; margin: 5px; color: #2980b9; font-weight: 500; }
         .queue-badge.active { background: #2ecc71; color: white; border-color: #27ae60; animation: pulse 2s infinite; }
+        .queue-delete-btn { position: absolute; top: -7px; right: -5px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: #e74a3b; color: #fff; font: 700 16px/1 'Kanit', sans-serif; cursor: pointer; }
+        .queue-delete-btn:hover { background: #c0392b; }
 
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
  

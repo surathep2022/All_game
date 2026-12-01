@@ -40,16 +40,67 @@
         }
     }
 
-    // 1. ฟังก์ชันสำหรับอัปเดตหน้าจอ (ที่คุณเคยสร้างไว้)
-    function update(dbQueue) {    
+    async function removeCustomerQueueEntry(id, name) {
+        const confirmation = await Swal.fire({
+            title: 'ยืนยันการลบชื่อ?',
+            text: `ต้องการนำคุณ ${name} ออกจากคิวหรือไม่`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'ลบออกจากคิว',
+            cancelButtonText: 'ยกเลิก',
+            confirmButtonColor: '#e74a3b',
+            customClass: {
+                container: 'my-swal-font',
+                confirmButton: 'my-swal-font',
+                cancelButton: 'my-swal-font'
+            }
+        });
+
+        if (!confirmation.isConfirmed) return;
+
+        try {
+            await db.ref('customerQueue').child(id).remove();
+            await Swal.fire('ลบแล้ว', `นำคุณ ${name} ออกจากคิวเรียบร้อย`, 'success');
+        } catch (error) {
+            console.error('ไม่สามารถลบชื่อออกจากคิวได้:', error);
+            await Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถลบชื่อออกจากคิวได้', 'error');
+        }
+    }
+
+    // 1. ฟังก์ชันสำหรับอัปเดตหน้าจอ
+    function update(dbQueue) {
         const queueDiv = document.getElementById('current-queue-list');
         if (queueDiv) {
             // ดึงชื่อที่ซ้ำกันออกให้เหลือแค่ชื่อเดียว
-            const uniqueQueue = [...new Set(dbQueue)];
+            const uniqueQueue = [...new Map(dbQueue.map((entry) => [entry.name, entry])).values()];
+            queueDiv.textContent = '';
 
-            queueDiv.innerHTML = uniqueQueue.length > 0 ? uniqueQueue.map((n, i) => 
-                `<span class="queue-badge ${i === 0 ? 'active' : ''}">${i === 0 ? '▶ ' : ''}${n}</span>`
-            ).join('') : `<p style="color: #7f8c8d; font-size: 0.9rem; margin-top: 10px; font-family: 'Kanit';">คิวปัจจุบัน: ยังไม่มีลูกค้าในคิว</p>`;
+            if (!uniqueQueue.length) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.style.cssText = "color: #7f8c8d; font-size: 0.9rem; margin-top: 10px; font-family: 'Kanit';";
+                emptyMessage.textContent = 'คิวปัจจุบัน: ยังไม่มีลูกค้าในคิว';
+                queueDiv.appendChild(emptyMessage);
+                return;
+            }
+
+            uniqueQueue.forEach((entry, index) => {
+                const badge = document.createElement('span');
+                badge.className = `queue-badge ${index === 0 ? 'active' : ''}`;
+                badge.append(document.createTextNode(`${index === 0 ? '▶ ' : ''}${entry.name}`));
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'queue-delete-btn';
+                deleteButton.textContent = '-';
+                deleteButton.setAttribute('aria-label', `ลบคุณ ${entry.name} ออกจากคิว`);
+                deleteButton.title = 'ลบออกจากคิว';
+                deleteButton.addEventListener('click', () => {
+                    removeCustomerQueueEntry(entry.id, entry.name);
+                });
+
+                badge.appendChild(deleteButton);
+                queueDiv.appendChild(badge);
+            });
         }
     }
 
@@ -63,13 +114,13 @@
             let dbQueue = [];
 
             if (data) {
-                for (let id in data) {
+                for (const id of Object.keys(data)) {
                     const entry = data[id];
                     // รองรับทั้งรูปแบบ object จากหน้า admin และ string จากข้อมูลคิวเดิม
                     if (typeof entry === 'string') {
-                        dbQueue.push(entry);
+                        dbQueue.push({ id, name: entry });
                     } else if (entry && entry.name && (!entry.status || entry.status === 'waiting')) {
-                        dbQueue.push(entry.name);
+                        dbQueue.push({ id, name: String(entry.name) });
                     }
                 }
             }
