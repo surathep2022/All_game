@@ -79,6 +79,7 @@ app.use(express.static(path.join(__dirname, 'admin')));
 app.use('/lucky_claw', express.static(path.join(__dirname, 'lucky_claw')));
 app.use('/eggs_prizes', express.static(path.join(__dirname, 'eggs_prizes')));
 app.use('/siam_si', express.static(path.join(__dirname, 'siam_si'), { redirect: false }));
+app.use('/gift_game', express.static(path.join(__dirname, 'gift_game')));
 app.use('/img_sponsors', express.static(sponsorUploadsDir));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -108,7 +109,6 @@ app.get('/all_game', (req, res) => {
     res.sendFile(path.join(__dirname, 'admin', 'all_game.html'));
 })
 
-
 // Route lucky_claw
 app.get('/lucky_claw', (req, res) => {
     // ปรับ Path ให้ถอด 'admin' ออก และชี้ไปที่โฟลเดอร์ lucky_claw โดยตรง
@@ -123,6 +123,11 @@ app.get('/eggs_prizes', (req, res) => {
 // Route siam_si
 app.get('/siam_si', (req, res) => {
     res.sendFile(path.join(__dirname, 'siam_si', 'siam_si.html'));
+});
+
+// Route gift_game
+app.get('/gift_game', (req, res) => {
+    res.sendFile(path.join(__dirname, 'gift_game', 'gift_game.html'));
 });
 
 // 3. API สำหรับรับข้อมูลจากฟอร์ม Modal มาบันทึกลง MySQL

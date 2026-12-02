@@ -35,6 +35,43 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link rel="stylesheet" href="admin.css" />
+    <style>
+      #sponsorCardContainer {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 0;
+      }
+
+      #sponsorCardContainer > .sponsor-card-item,
+      #sponsorCardContainer > .sponsor-card-item > .card,
+      #sponsorCardContainer > .sponsor-card-item > .card > .row {
+        display: contents;
+      }
+
+      #sponsorCardContainer > .sponsor-card-item > .card > .row > .col-6 {
+        width: auto;
+        max-width: none;
+        flex: none;
+        border-right: 0 !important;
+        border-radius: 0.5rem;
+        background: #fff;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      @media (max-width: 991.98px) {
+        #sponsorCardContainer {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        #sponsorCardContainer {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
 
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -113,151 +150,116 @@
               </div>
             </div>
 
-            <!-- แถวสำหรับแสดงการ์ด (กำหนด id และให้แสดง 6 รายการต่อแถวในจอใหญ่ด้วย col-lg-2) -->
+             <!-- แสดงเกม 4 รายการต่อแถวบนจอใหญ่ -->
             <div class="row g-3" id="sponsorCardContainer">
-              <!-- 📌 Template การ์ด (ปรับให้เนื้อหาข้างในเรียงซ้าย-ขวา) -->
-              <div class="col-12 col-md-6 sponsor-card-item" data-code="">
-                <div
-                  class="card shadow-sm position-relative border-0 rounded-2 overflow-hidden bg-white hover-shadow transition-all"
-                >
-                  <!-- ใช้ row g-0 เพื่อแบ่งพื้นที่การ์ดเป็นฝั่งซ้าย และ ฝั่งขวา -->
-                  <div class="row g-0 align-items-center">
-                    <!-- 📦 ฝั่งซ้าย (ส่วนที่ 1) -->
-                    <div class="col-6 p-2 border-end">
-                      <div
-                        class="d-flex flex-column align-items-center text-center"
-                      >
-                        <!-- ครอบทั้งรูปและชื่อด้วยแท็ก <a> -->
-                        <a
-                          href="/lucky_claw"
-                          class="text-decoration-none w-100"
+              
+              <!-- การ์ดที่ 1: เกมหนีบตุ๊กตา -->
+              <div class="col-12 col-sm-6 col-lg-3 sponsor-card-item" data-code="">
+                <div class="card h-100 shadow-sm position-relative border-0 rounded-2 overflow-hidden bg-white hover-shadow transition-all">
+                  <div class="p-2 d-flex flex-column align-items-center text-center h-100">
+                    <a href="/lucky_claw" class="text-decoration-none w-100">
+                      <div class="position-relative w-100 mb-2">
+                        <img
+                          src="img_game/game.png"
+                          alt="เกมหนีบตุ๊กตา"
+                          class="d-block w-100 rounded-2"
+                          style="height: 260px; object-fit: cover"
+                        />
+                      </div>
+                      <div class="w-100 text-truncate">
+                        <span
+                          class="badge bg-success-subtle text-success border border-success-subtle px-2 py-2 w-100 text-truncate"
+                          style="font-size: 16px; font-weight: 500"
                         >
-                          <!-- รูปภาพ -->
-                          <div class="position-relative w-100 mb-2">
-                            <img
-                              src="img_game/game.png"
-                              alt="เกมหนีบตุ๊กตา"
-                              class="d-block w-100 rounded-2 sponsor-img-1"
-                              style="height: 300px; object-fit: cover"
-                            />
-                          </div>
-                          <!-- ชื่อ -->
-                          <div class="w-100 text-truncate">
-                            <span
-                              class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 w-100 text-truncate sponsor-name-1"
-                              style="font-size: 16px; font-weight: 500"
-                            >
-                              เกมหนีบตุ๊กตา
-                            </span>
-                          </div>
-                        </a>
+                          เกมหนีบตุ๊กตา
+                        </span>
                       </div>
-                    </div>
-
-                    <!-- 📦 ฝั่งขวา (ส่วนที่ 2 - ที่ย้ายขึ้นมาต่อด้านข้าง) -->
-                    <div class="col-6 p-2">
-                      <div
-                        class="d-flex flex-column align-items-center text-center"
-                      >
-                        <!-- รูปภาพ -->
-                        <div class="position-relative w-100 mb-2">
-                          <img
-                            src="img_game/game2.jpg"
-                            alt=""
-                            class="d-block w-100 rounded-2 sponsor-img-2"
-                            style="height: 300px; object-fit: cover"
-                          />
-                        </div>
-                        <!-- ชื่อ -->
-                        <div class="w-100 text-truncate">
-                          <span
-                            class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 w-100 text-truncate sponsor-name-2"
-                            style="font-size: 16px; font-weight: 500"
-                          >
-                            เกมวงล้อลุ่นรางวัล
-                          </span>
-                        </div>
-                      </div>
-                    </div>                    
-
+                    </a>
                   </div>
                 </div>
               </div>
 
-               <div class="col-12 col-md-6 sponsor-card-item" data-code="">
-                <div
-                  class="card shadow-sm position-relative border-0 rounded-2 overflow-hidden bg-white hover-shadow transition-all"
-                >
-                  <!-- ใช้ row g-0 เพื่อแบ่งพื้นที่การ์ดเป็นฝั่งซ้าย และ ฝั่งขวา -->
-                  <div class="row g-0 align-items-center">
-                    <!-- 📦 ฝั่งซ้าย (ส่วนที่ 1) -->
-                    <div class="col-6 p-2 border-end">
-                      <div
-                        class="d-flex flex-column align-items-center text-center"
-                      >
-                        <!-- ครอบทั้งรูปและชื่อด้วยแท็ก <a> -->
-                        <a
-                          href="/eggs_prizes"
-                          class="text-decoration-none w-100"
-                        >
-                          <!-- รูปภาพ -->
-                          <div class="position-relative w-100 mb-2">
-                            <img
-                              src="img_game/game3.jpg"
-                              alt="เกมตักไข่ลุ่นรางวัล"
-                              class="d-block w-100 rounded-2 sponsor-img-1"
-                              style="height: 300px; object-fit: cover"
-                            />
-                          </div>
-                          <!-- ชื่อ -->
-                          <div class="w-100 text-truncate">
-                            <span
-                              class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 w-100 text-truncate sponsor-name-1"
-                              style="font-size: 16px; font-weight: 500"
-                            >
-                              เกมตักไข่ลุ่นรางวัล
-                            </span>
-                          </div>
-                        </a>
+              <!-- การ์ดที่ 2: เกมเก็บของขวัญลุ้นรางวัล -->
+              <div class="col-12 col-sm-6 col-lg-3 sponsor-card-item" data-code="">
+                <div class="card h-100 shadow-sm position-relative border-0 rounded-2 overflow-hidden bg-white hover-shadow transition-all">
+                  <div class="p-2 d-flex flex-column align-items-center text-center h-100">
+                    <a href="/gift_game" class="text-decoration-none w-100">
+                      <div class="position-relative w-100 mb-2">
+                        <img
+                          src="img_game/game5.png"
+                          alt="เกมเก็บของขวัญลุ้นรางวัล"
+                          class="d-block w-100 rounded-2"
+                          style="height: 260px; object-fit: cover"
+                        />
                       </div>
-                    </div>
-
-                    <!-- 📦 ฝั่งขวา (ส่วนที่ 2 - ที่ย้ายขึ้นมาต่อด้านข้าง) -->
-                    <div class="col-6 p-2">
-                      <div
-                        class="d-flex flex-column align-items-center text-center"
-                      >
-                       <a
-                          href="/siam_si"
-                          class="text-decoration-none w-100"
+                      <div class="w-100 text-truncate">
+                        <span
+                          class="badge bg-success-subtle text-success border border-success-subtle px-2 py-2 w-100 text-truncate"
+                          style="font-size: 16px; font-weight: 500"
                         >
-                    
-                        <!-- รูปภาพ -->
-                        <div class="position-relative w-100 mb-2">
-                          <img
-                            src="img_game/game4.png"
-                            alt="เกมเซียมซี เขขย่าเสี่ยงโชค"
-                            class="d-block w-100 rounded-2 sponsor-img-2"
-                            style="height: 300px; object-fit: cover"
-                          />
-                        </div>
-                        <!-- ชื่อ -->
-                        <div class="w-100 text-truncate">
-                          <span
-                            class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 w-100 text-truncate sponsor-name-2"
-                            style="font-size: 16px; font-weight: 500"
-                          >
-                            เกมเซียมซี เขขย่าเสี่ยงโชค
-                          </span>
-                        </div>
-                      </a>
-                    </div>
+                          เกมเก็บของขวัญลุ้นรางวัล
+                        </span>
+                      </div>
+                    </a>
                   </div>
                 </div>
               </div>
 
+              <!-- การ์ดที่ 3: เกมตักไข่ลุ้นรางวัล -->
+              <div class="col-12 col-sm-6 col-lg-3 sponsor-card-item" data-code="">
+                <div class="card h-100 shadow-sm position-relative border-0 rounded-2 overflow-hidden bg-white hover-shadow transition-all">
+                  <div class="p-2 d-flex flex-column align-items-center text-center h-100">
+                    <a href="/eggs_prizes" class="text-decoration-none w-100">
+                      <div class="position-relative w-100 mb-2">
+                        <img
+                          src="img_game/game3.jpg"
+                          alt="เกมตักไข่ลุ้นรางวัล"
+                          class="d-block w-100 rounded-2"
+                          style="height: 260px; object-fit: cover"
+                        />
+                      </div>
+                      <div class="w-100 text-truncate">
+                        <span
+                          class="badge bg-success-subtle text-success border border-success-subtle px-2 py-2 w-100 text-truncate"
+                          style="font-size: 16px; font-weight: 500"
+                        >
+                          เกมตักไข่ลุ้นรางวัล
+                        </span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
 
-            </div>
+              <!-- การ์ดที่ 4: เกมเซียมซี เขย่าเสี่ยงโชค -->
+              <div class="col-12 col-sm-6 col-lg-3 sponsor-card-item" data-code="">
+                <div class="card h-100 shadow-sm position-relative border-0 rounded-2 overflow-hidden bg-white hover-shadow transition-all">
+                  <div class="p-2 d-flex flex-column align-items-center text-center h-100">
+                    <a href="/siam_si" class="text-decoration-none w-100">
+                      <div class="position-relative w-100 mb-2">
+                        <img
+                          src="img_game/game4.png"
+                          alt="เกมเซียมซี เขย่าเสี่ยงโชค"
+                          class="d-block w-100 rounded-2"
+                          style="height: 260px; object-fit: cover"
+                        />
+                      </div>
+                      <div class="w-100 text-truncate">
+                        <span
+                          class="badge bg-success-subtle text-success border border-success-subtle px-2 py-2 w-100 text-truncate"
+                          style="font-size: 16px; font-weight: 500"
+                        >
+                          เกมเซียมซี เขย่าเสี่ยงโชค
+                        </span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>   
+
+
           </div>
 
           <!-- /.container-fluid -->
