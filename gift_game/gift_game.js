@@ -343,95 +343,29 @@ function getOrderedPrizeForTurn(orderNo) {
 
       /* ---------- สีกล่อง + รางวัล (แก้ไขได้) ---------- */
       const GIFTS = {
-        white: {
-          th: "ขาว",
-          base: ["#ffffff", "#c9d1e2"],
-          rib: "#e53950",
-          glow: "#ffffff",
-          prize: {
-            icon: "🧣",
-          },
-        },
-        gold: {
+        gif1: {
           th: "ทอง",
-          base: ["#ffe27a", "#c88a10"],
-          rib: "#b3141f",
-          glow: "#ffd24a",
-          prize: {
-            icon: "🏆",
-          },
+          base: ["#e8a12c", "#8a4a08"],
+          rib: "#ffd45a",
+          glow: "#ffb52e",
+          image: "/gift_game/gif1.png",
+          prize: { icon: "🏆" },
         },
-        silver: {
-          th: "เงิน",
-          base: ["#f4f6fa", "#8d97a6"],
-          rib: "#3b6bd6",
-          glow: "#cfe0ff",
-          prize: {
-            icon: "🥈",
-          },
+        gif2: {
+          th: "น้ำเงิน",
+          base: ["#3d32d8", "#171078"],
+          rib: "#ffd45a",
+          glow: "#6a63ff",
+          image: "/gift_game/gif2.png",
+          prize: { icon: "🎁" },
         },
-        black: {
-          th: "ดำ",
-          base: ["#3d3d49", "#0d0d12"],
-          rib: "#e8c14a",
-          glow: "#b79cff",
-          prize: {
-            icon: "🎩",
-          },
-        },
-        red: {
-          th: "แดง",
-          base: ["#ff5a5a", "#b3101c"],
-          rib: "#ffe27a",
-          glow: "#ff6a6a",
-          prize: {
-            icon: "🧸",
-          },
-        },
-        pink: {
-          th: "ชมพู",
-          base: ["#ffa6d2", "#e0488f"],
-          rib: "#ffffff",
-          glow: "#ff8fc8",
-          prize: {
-            icon: "🌸",
-          },
-        },
-        green: {
-          th: "เขียว",
-          base: ["#6ae891", "#13863f"],
-          rib: "#ff4d4d",
-          glow: "#6dff9d",
-          prize: {
-            icon: "🍀",
-          },
-        },
-        yellow: {
-          th: "เหลือง",
-          base: ["#fff06a", "#e6b800"],
-          rib: "#e53950",
-          glow: "#fff06a",
-          prize: {
-            icon: "🍬",
-          },
-        },
-        rainbow: {
-          th: "เรนโบว์",
-          base: ["#ff6b6b", "#6b6bff"],
-          rib: "#ffffff",
-          glow: "#ffffff",
-          prize: {
-            icon: "💎",
-          },
-        },
-        purple: {
-          th: "ม่วง",
-          base: ["#bd86ff", "#6a2bc2"],
-          rib: "#ffe27a",
-          glow: "#c79bff",
-          prize: {
-            icon: "🎟️",
-          },
+        gif3: {
+          th: "ขาว",
+          base: ["#ffffff", "#aeb8dc"],
+          rib: "#5b68d8",
+          glow: "#aebfff",
+          image: "/gift_game/gif3.png",
+          prize: { icon: "🎟️" },
         },
       };
       const KEYS = Object.keys(GIFTS);
@@ -546,6 +480,11 @@ function getOrderedPrizeForTurn(orderNo) {
       }
 
       function drawBody(c, s, key) {
+        if (GIFT_IMAGES[key]?.complete && GIFT_IMAGES[key].naturalWidth) {
+          const size = s * 1.3;
+          c.drawImage(GIFT_IMAGES[key], -size / 2, -size / 2, size, size);
+          return;
+        }
         c.save();
         rr(c, -s / 2, -s * 0.28, s, s * 0.78, s * 0.05);
         c.fillStyle = giftFill(c, key, s);
@@ -570,6 +509,7 @@ function getOrderedPrizeForTurn(orderNo) {
         c.restore();
       }
       function drawLid(c, s, key, bow = true) {
+        if (GIFT_IMAGES[key]) return;
         c.save();
         rr(c, -s * 0.56, -s * 0.5, s * 1.12, s * 0.24, s * 0.05);
         c.fillStyle = giftFill(c, key, s);
@@ -621,7 +561,9 @@ function getOrderedPrizeForTurn(orderNo) {
         drawBody(c, s, key);
         c.shadowColor = "transparent";
         drawLid(c, s, key);
-        if (key === "gold" || key === "rainbow" || key === "silver") {
+        if (GIFT_IMAGES[key]?.complete && GIFT_IMAGES[key].naturalWidth) {
+          // รูปกล่อง PNG ถูกวาดใน drawBody แล้ว
+        } else if (key === "gold" || key === "rainbow" || key === "silver") {
           // ประกาย
           const a = (Math.sin(T * 6 + x) + 1) / 2;
           c.fillStyle = `rgba(255,255,255,${0.35 + a * 0.5})`;
@@ -745,16 +687,22 @@ function getOrderedPrizeForTurn(orderNo) {
       const BW = 420,
         BWB = 290,
         BH = 299,
-        RIM = H - 250;
+        RIM = H - 350;
       let bx = W / 2,
         bvel = 0,
         bounceT = 99;
       const rewardBoxImage = new Image();
       rewardBoxImage.src = "/gift_game/bok.png";
+      const GIFT_IMAGES = {};
+      Object.entries(GIFTS).forEach(([key, gift]) => {
+        const image = new Image();
+        image.src = gift.image;
+        GIFT_IMAGES[key] = image;
+      });
       const titleBackgroundImage = new Image();
-      titleBackgroundImage.src = "/gift_game/bg1.jpg";
+      titleBackgroundImage.src = "/gift_game/bg1.png";
       const playBackgroundImage = new Image();
-      playBackgroundImage.src = "/gift_game/bg2.jpg";
+      playBackgroundImage.src = "/gift_game/bg2.png";
       const resultBackgroundImage = new Image();
       resultBackgroundImage.src = "/gift_game/bg3.jpg";
 
@@ -808,7 +756,7 @@ function getOrderedPrizeForTurn(orderNo) {
         ct = 0,
         wt = 0,
         ot = 0,
-        prizeKey = "gold";
+        prizeKey = "gif1";
       let luckySpawned = false,
         banner = null;
       let tickT = 0,
@@ -1336,29 +1284,29 @@ function getOrderedPrizeForTurn(orderNo) {
         drawSnow();
       
         const queuedPlayers = getQueuedPlayerNames();
-        const queuedName = queuedPlayers.length
-          ? `เชิญคุณ ${formatDisplayName(getCurrentPlayerName())}`
-          : "ลงทะเบียนลุ้นรับของรางวัล";
-        const queuedNameY = 700;
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,.65)";
-        ctx.shadowBlur = 24;
-        ctx.shadowOffsetY = 10;
-        rr(ctx, 150, queuedNameY - 74, 780, 148, 34);
-        ctx.fillStyle = "rgba(10,6,40,.78)";
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(255,210,74,.75)";
-        ctx.stroke();
-        ctx.restore();
-        txt(queuedName, W / 2, queuedNameY, 62, "#fff", {
-          w: 700,
-          stroke: "#3b0f5c",
-          sw: 10,
-          shadow: "rgba(0,0,0,.75)",
-          blur: 12,
-        });
+        const queuedName = `เชิญคุณ ${formatDisplayName(getCurrentPlayerName())}`;
+        const queuedNameY = 400;
+        if (queuedPlayers.length) {
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,.65)";
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 10;
+          rr(ctx, 150, queuedNameY - 74, 780, 148, 34);
+          ctx.fillStyle = "rgba(10,6,40,.78)";
+          ctx.fill();
+          ctx.shadowColor = "transparent";
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "rgba(255,210,74,.75)";
+          ctx.stroke();
+          ctx.restore();
+          txt(queuedName, W / 2, queuedNameY, 62, "#fff", {
+            w: 700,
+            stroke: "#3b0f5c",
+            sw: 10,
+            shadow: "rgba(0,0,0,.75)",
+            blur: 12,
+          });
+        }
         if (startingGame || gameStatus || !queuedPlayers.length) {
           txt(
             gameStatus || (!queuedPlayers.length ? "" : ""),
@@ -1455,17 +1403,18 @@ function getOrderedPrizeForTurn(orderNo) {
         } else {
           boxY = lerp(990, 1500, easeInOut((rt - 0.3) / 0.9));
         }
-        ctx.save();
-        ctx.translate(cx + shx, boxY);
-        ctx.rotate(shr);
-        ctx.scale(boxScale, boxScale);
-        const boxAlpha = rt >= 0 ? 1 - clamp(rt / 0.9, 0, 1) : 1;
-        ctx.globalAlpha *= boxAlpha;
-        ctx.shadowColor = "rgba(0,0,0,.5)";
-        ctx.shadowBlur = 40;
-        ctx.shadowOffsetY = 20;
-        drawBody(ctx, SB, key);
-        ctx.shadowColor = "transparent";
+        if (rt < 0.12) {
+          ctx.save();
+          ctx.translate(cx + shx, boxY);
+          ctx.rotate(shr);
+          ctx.scale(boxScale, boxScale);
+          const boxAlpha = rt >= 0 ? 1 - clamp(rt / 0.12, 0, 1) : 1;
+          ctx.globalAlpha *= boxAlpha;
+          ctx.shadowColor = "rgba(0,0,0,.5)";
+          ctx.shadowBlur = 40;
+          ctx.shadowOffsetY = 20;
+          drawBody(ctx, SB, key);
+          ctx.shadowColor = "transparent";
         // แสงลอดตรงรอยฝา
         const seamGap = rt >= 0 ? 30 : gap;
         if (ot > POP) {
@@ -1500,19 +1449,49 @@ function getOrderedPrizeForTurn(orderNo) {
           ctx.translate(0, -seamGap);
           drawLid(ctx, SB, key);
           ctx.restore();
-        } else if (rt < 1.6) {
-          ctx.save();
-          ctx.globalAlpha *= clamp(1.6 - rt, 0, 1);
-          ctx.translate(260 * rt, -1100 * rt + 2200 * rt * rt - 30);
-          ctx.rotate(rt * 5);
-          drawLid(ctx, SB, key);
+          } else if (rt < 1.6) {
+            ctx.save();
+            ctx.globalAlpha *= clamp(1.6 - rt, 0, 1);
+            ctx.translate(260 * rt, -1100 * rt + 2200 * rt * rt - 30);
+            ctx.rotate(rt * 5);
+            drawLid(ctx, SB, key);
+            ctx.restore();
+          }
           ctx.restore();
         }
-        ctx.restore();
+
+        // แสงขาวตอนเปิดกล่อง
+        if (rt >= 0.12 && rt < 0.55) {
+          const flashIn = clamp((rt - 0.12) / 0.12, 0, 1);
+          const flashOut = 1 - clamp((rt - 0.24) / 0.31, 0, 1);
+          const flashAlpha = flashIn * flashOut;
+
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const flash = ctx.createRadialGradient(
+            cx,
+            cyPrize,
+            0,
+            cx,
+            cyPrize,
+            760,
+          );
+          flash.addColorStop(0, `rgba(255,255,255,${0.95 * flashAlpha})`);
+          flash.addColorStop(0.35, `rgba(255,255,255,${0.68 * flashAlpha})`);
+          flash.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = flash;
+          ctx.fillRect(cx - 760, cyPrize - 760, 1520, 1520);
+
+          if (rt < 0.28) {
+            ctx.fillStyle = `rgba(255,255,255,${0.72 * flashOut * (1 - rt / 0.28)})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+          ctx.restore();
+        }
 
         // ของรางวัล
-        if (rt >= 0.1) {
-          const k = easeOutBack((rt - 0.1) / 0.9);
+        if (rt >= 0.22) {
+          const k = easeOutBack((rt - 0.22) / 0.9);
           const bobY = rt > 1 ? Math.sin(ot * 3) * 12 : 0;
           ctx.save();
           ctx.translate(cx, cyPrize + bobY);
@@ -1688,11 +1667,6 @@ function getOrderedPrizeForTurn(orderNo) {
           }
         }
 
-        // แฟลช
-        if (rt >= 0 && rt < 0.6) {
-          ctx.fillStyle = `rgba(255,255,255,${1 - rt / 0.6})`;
-          ctx.fillRect(0, 0, W, H);
-        }
       }
 
       /* ---------- วาดรวม ---------- */
